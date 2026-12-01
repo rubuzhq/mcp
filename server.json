@@ -1,0 +1,17 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.rubuzhq/mcp",
+  "title": "Rubuz",
+  "description": "Deploy, monitor, and manage apps, databases, and VPS servers on Rubuz via Streamable HTTP MCP.",
+  "version": "1.0.0",
+  "repository": {
+    "url": "https://github.com/rubuzhq/mcp",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://cloud.rubuz.com/mcp"
+    }
+  ]
+}

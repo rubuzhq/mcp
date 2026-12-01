@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none">
+  <title>Rubuz</title>
+  <defs>
+    <linearGradient id="terminal-portal-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="40%" stop-color="#14B8A6"/>
+      <stop offset="100%" stop-color="#059669"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(47, 50)">
+    <!-- Left Server Pillar -->
+    <rect x="-34" y="-36" width="16" height="72" rx="6" fill="url(#terminal-portal-grad)"/>
+    <!-- Terminal Forward Deployment Chevron (>) -->
+    <path d="M -8 -36 L 24 -4 C 28 0 28 0 24 4 L -8 36 H 10 L 38 4 C 41 0 41 0 38 -4 L 10 -36 Z" fill="url(#terminal-portal-grad)"/>
+    <!-- Server Status Diode -->
+    <circle cx="-26" cy="-24" r="3" fill="#FFFFFF"/>
+  </g>
+</svg>
