@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "rubuz": {
+      "type": "http",
+      "url": "https://cloud.rubuz.com/mcp"
+    }
+  }
+}

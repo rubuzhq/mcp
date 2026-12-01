@@ -1,0 +1,37 @@
+{
+  "name": "rubuz",
+  "version": "1.0.0",
+  "description": "Deploy, monitor, and manage apps, databases, and VPS servers on Rubuz via MCP.",
+  "author": {
+    "name": "Rubuz",
+    "email": "hello@rubuz.com",
+    "url": "https://rubuz.com/"
+  },
+  "homepage": "https://rubuz.com/",
+  "repository": "https://github.com/rubuzhq/mcp",
+  "license": "MIT",
+  "logo": "./assets/logo.png",
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "Rubuz",
+    "shortDescription": "Deploy and manage apps & VPS on Rubuz",
+    "longDescription": "Connect ChatGPT and Codex to Rubuz via MCP to inspect VPS servers, apps, container logs, deploy history, and backups, deploy GitHub repositories or Docker images, create databases, update environment variables or domains, and roll back releases.",
+    "developerName": "Rubuz",
+    "category": "Developer Tools",
+    "capabilities": [
+      "Interactive",
+      "Read",
+      "Write"
+    ],
+    "websiteURL": "https://rubuz.com/",
+    "privacyPolicyURL": "https://rubuz.com/privacy/",
+    "termsOfServiceURL": "https://rubuz.com/terms/",
+    "defaultPrompt": [
+      "List my Rubuz servers and apps and check their health",
+      "Deploy a GitHub repository to my Rubuz server",
+      "Check recent logs and failed deploys for an app on Rubuz"
+    ],
+    "logo": "./assets/logo.png"
+  }
+}
