@@ -2,7 +2,7 @@
 
 Official Model Context Protocol (MCP) server plugin, skill, and registry metadata for [Rubuz](https://rubuz.com) (`https://cloud.rubuz.com/mcp`).
 
-Connect Claude, Cursor, VS Code, Antigravity, ChatGPT, or any MCP-compatible AI assistant to inspect servers, read logs, deploy repositories or Docker images, manage databases, and roll back deployments—using OAuth 2.1 with PKCE directly in your browser.
+Connect Claude, Cursor, VS Code, Antigravity, ChatGPT, or any MCP-compatible AI assistant to inspect account/plan standing, monitor server health, run one-shot app diagnostics, check DNS, read logs, deploy repositories or Docker images, manage databases, trigger backups, apply updates, configure edge rules, and roll back deployments—using OAuth 2.1 with PKCE directly in your browser.
 
 ---
 
@@ -84,33 +84,62 @@ Authorization: Bearer rbz_...
 
 ---
 
-## Available Tools
+## Available Tools (34 Total)
 
-### Read & Inspection (`read` scope)
-- `list_servers` — List connected VPS servers and their status
+### Read, Diagnostics & Monitoring (`read` scope — 17 tools)
+- `get_account_status` — Plan name, status, trial/subscription expiry, days remaining, server quota, and role
+- `list_servers` — List connected VPS servers and their reachability
+- `get_server_health` — CPU, RAM, disk usage, uptime, OS, kernel, and public IPv4/IPv6 from cached snapshots
 - `list_apps` — List apps, databases, and catalog apps with health and URLs
 - `get_app` — Inspect an app's config, environment variable names, and recent deploys
+- `diagnose_app` — Single-call diagnostic bundle (status, DNS check, edge settings, failed deploy log, recent logs)
 - `get_app_logs` — Read recent container logs (including specific processes)
+- `check_domain_dns` — Verify whether a domain's A/AAAA record points at the server IP with actionable next steps
 - `list_deployments` — View deploy history for GitHub-backed apps
 - `get_deployment` — Inspect build and release logs for a deployment
 - `get_operation` — Poll status of background operations
 - `list_github_repositories` — List connected GitHub repositories
 - `list_catalog` — Browse one-click open-source catalog apps (n8n, Ghost, Metabase, Umami, Chatwoot, etc.)
 - `list_engines` — List supported database, cache, and search engines
+- `list_updates` — List pending OS package updates, reboot flags, and catalog app updates
 - `get_backup_status` — Check server backup setup, last run, and restore drill verdict
+- `get_activity_log` — View recent team and AI actions on the account
 
-### Deploy & Manage (`deploy` scope)
+### Deploy, Lifecycle, Backups, Updates & Edge (`deploy` scope — 17 tools)
 - `deploy_github_repo` — Build and deploy a GitHub repository with optional DB/cache and SSL
 - `deploy_docker_image` — Pull and run a container image with optional DB/cache and SSL
 - `create_database` — Provision Postgres, MySQL, MongoDB, Valkey, Meilisearch, and more
 - `install_app` — Install an open-source app from the Rubuz catalog
 - `redeploy_app` — Trigger a fresh deploy or update container image tag
 - `rollback_app` — Roll back a GitHub-backed app to an earlier commit
+- `cancel_deployment` — Cancel an in-progress GitHub build without affecting the running version
+- `start_app` — Start a stopped app and wait for health check
+- `stop_app` — Stop a running app without deleting its data or config
 - `restart_app` — Restart app containers and wait for health check
 - `set_app_env` — Set or remove environment variables (with secret support)
 - `set_app_domain` — Update an app's domain and issue SSL once DNS points to the server
+- `set_app_redirects` — Add or remove HTTP redirects on the edge router
+- `set_app_security_headers` — Toggle HSTS, nosniff, and Referrer-Policy headers
+- `set_app_alerts` — Configure downtime alerts (channels/webhook) and automatic catalog updates
+- `take_backup_snapshot` — Trigger an immediate on-demand backup snapshot
+- `apply_app_updates` — Apply pending digest-pinned catalog app updates
 
-*(Destructive actions such as deleting apps/servers, restoring backups, or opening an interactive shell are excluded from MCP and stay in the Rubuz console.)*
+*(Destructive actions such as deleting apps/servers, restoring or wiping backups, and opening an interactive shell are intentionally excluded from MCP and stay in the Rubuz console.)*
+
+---
+
+## Built-in MCP Prompts & Resources
+
+### Prompts (`prompts/list`, `prompts/get`)
+- `deploy-project` — Guided GitHub repository deployment with DNS check and operation polling
+- `debug-app` — Single-shot troubleshooting and recovery workflow using `diagnose_app`
+- `fleet-audit` — Account standing, server health, pending updates, unhealthy apps, and backup verdict audit
+- `safe-release` — Backup-first release and verification workflow with rollback readiness
+
+### Live Resources (`resources/list`, `resources/read`)
+- `rubuz://account` — Account plan, expiry, and server quota (`application/json`)
+- `rubuz://servers` — Connected VPS server fleet (`application/json`)
+- `rubuz://apps` — Deployed apps, databases, and catalog services (`application/json`)
 
 ---
 
