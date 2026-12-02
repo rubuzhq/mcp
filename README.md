@@ -4,6 +4,12 @@ Official Model Context Protocol (MCP) server plugin, skill, and registry metadat
 
 Connect Claude, Cursor, VS Code, Antigravity, ChatGPT, or any MCP-compatible AI assistant to inspect account/plan standing, monitor server health, run one-shot app diagnostics, check DNS, read logs, deploy repositories or Docker images, manage databases, trigger backups, apply updates, configure edge rules, and roll back deployments—using OAuth 2.1 with PKCE directly in your browser.
 
+<p align="center">
+  <a href="https://rubuz.com/ai/">
+    <img src="https://rubuz.com/images/ui/dashboard.webp" alt="Rubuz cloud console managed via MCP" width="840" />
+  </a>
+</p>
+
 ---
 
 ## Quick Connect
