@@ -1,6 +1,6 @@
 # Rubuz MCP Server
 
-Official Model Context Protocol (MCP) server plugin, skill, and registry metadata for [Rubuz](https://rubuz.com) (`https://cloud.rubuz.com/mcp`).
+Official Model Context Protocol (MCP) server plugin, skill, and registry metadata for [Rubuz](https://rubuz.com) (`https://console.rubuz.com/mcp`).
 
 Connect Claude, Cursor, VS Code, Antigravity, ChatGPT, or any MCP-compatible AI assistant to inspect account/plan standing, monitor server health, run one-shot app diagnostics, check DNS, read logs, deploy repositories or Docker images, manage databases, trigger backups, apply updates, configure edge rules, and roll back deployments—using OAuth 2.1 with PKCE directly in your browser.
 
@@ -17,12 +17,12 @@ Connect Claude, Cursor, VS Code, Antigravity, ChatGPT, or any MCP-compatible AI 
 **MCP Endpoint (Streamable HTTP):**
 
 ```text
-https://cloud.rubuz.com/mcp
+https://console.rubuz.com/mcp
 ```
 
 ### Cursor (1-Click)
 
-[Install in Cursor](cursor://anysphere.cursor-deeplink/mcp/install?name=rubuz&config=eyJ1cmwiOiJodHRwczovL2Nsb3VkLnJ1YnV6LmNvbS9tY3AifQ==)
+[Install in Cursor](cursor://anysphere.cursor-deeplink/mcp/install?name=rubuz&config=eyJ1cmwiOiJodHRwczovL2NvbnNvbGUucnVidXouY29tL21jcCJ9)
 
 Or add to `.cursor/mcp.json`:
 
@@ -30,7 +30,7 @@ Or add to `.cursor/mcp.json`:
 {
   "mcpServers": {
     "rubuz": {
-      "url": "https://cloud.rubuz.com/mcp"
+      "url": "https://console.rubuz.com/mcp"
     }
   }
 }
@@ -38,7 +38,7 @@ Or add to `.cursor/mcp.json`:
 
 ### VS Code (1-Click)
 
-[Install in VS Code](vscode:mcp/install?%7B%22name%22%3A%22rubuz%22%2C%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fcloud.rubuz.com%2Fmcp%22%7D)
+[Install in VS Code](vscode:mcp/install?%7B%22name%22%3A%22rubuz%22%2C%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fconsole.rubuz.com%2Fmcp%22%7D)
 
 Or add to `.vscode/mcp.json`:
 
@@ -47,7 +47,7 @@ Or add to `.vscode/mcp.json`:
   "servers": {
     "rubuz": {
       "type": "http",
-      "url": "https://cloud.rubuz.com/mcp"
+      "url": "https://console.rubuz.com/mcp"
     }
   }
 }
@@ -56,7 +56,7 @@ Or add to `.vscode/mcp.json`:
 ### Claude Code
 
 ```bash
-claude mcp add --transport http rubuz --scope user https://cloud.rubuz.com/mcp
+claude mcp add --transport http rubuz --scope user https://console.rubuz.com/mcp
 ```
 
 Then run `/mcp` inside Claude Code and select **Authenticate** to sign in via browser OAuth.
@@ -69,7 +69,7 @@ Install this repository as an Agent Plugin, or add to `~/.gemini/config/mcp_conf
 {
   "mcpServers": {
     "rubuz": {
-      "url": "https://cloud.rubuz.com/mcp"
+      "url": "https://console.rubuz.com/mcp"
     }
   }
 }
@@ -77,12 +77,12 @@ Install this repository as an Agent Plugin, or add to `~/.gemini/config/mcp_conf
 
 ### Claude / ChatGPT (Web & Desktop)
 
-- **Claude**: **Settings → Connectors → Add custom connector** → paste `https://cloud.rubuz.com/mcp`.
-- **ChatGPT**: Enable **Developer Mode**, then **Add custom MCP server** → paste `https://cloud.rubuz.com/mcp`.
+- **Claude**: **Settings → Connectors → Add custom connector** → paste `https://console.rubuz.com/mcp`.
+- **ChatGPT**: Enable **Developer Mode**, then **Add custom MCP server** → paste `https://console.rubuz.com/mcp`.
 
 ### Headless / CI (API Token)
 
-If you are running on a machine without a browser, create an API token under **Settings → AI & API** in [cloud.rubuz.com](https://cloud.rubuz.com) and pass:
+If you are running on a machine without a browser, create an API token under **Settings → MCP** in [console.rubuz.com](https://console.rubuz.com) and pass:
 
 ```text
 Authorization: Bearer rbz_...
@@ -151,7 +151,7 @@ Authorization: Bearer rbz_...
 
 ## Security & Authentication
 
-- **Transport:** Stateless Streamable HTTP (`POST https://cloud.rubuz.com/mcp`)
+- **Transport:** Stateless Streamable HTTP (`POST https://console.rubuz.com/mcp`)
 - **Auth:** OAuth 2.1 with PKCE (`S256`), RFC 9728 Protected Resource Metadata, RFC 8414 Authorization Server Metadata, Dynamic Client Registration (RFC 7591), and Client ID Metadata Documents
 - **Permissions:** Actions obey your account role and token scope (`read` or `deploy`), and every action is recorded in your Rubuz activity log.
 

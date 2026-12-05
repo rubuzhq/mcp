@@ -10,7 +10,7 @@ description: >-
 
 # Rubuz MCP Workflow
 
-Use the `rubuz` MCP server (`https://cloud.rubuz.com/mcp`) to inspect, diagnose, and manage the user's Rubuz infrastructure.
+Use the `rubuz` MCP server (`https://console.rubuz.com/mcp`) to inspect, diagnose, and manage the user's Rubuz infrastructure.
 
 ## Core Principles
 

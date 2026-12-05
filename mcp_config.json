@@ -1,7 +1,7 @@
 {
   "mcpServers": {
     "rubuz": {
-      "serverUrl": "https://cloud.rubuz.com/mcp"
+      "serverUrl": "https://console.rubuz.com/mcp"
     }
   }
 }

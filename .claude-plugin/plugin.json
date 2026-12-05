@@ -12,7 +12,7 @@
   "mcpServers": {
     "rubuz": {
       "type": "http",
-      "url": "https://cloud.rubuz.com/mcp"
+      "url": "https://console.rubuz.com/mcp"
     }
   }
 }
